@@ -1,0 +1,14 @@
+{
+  "name": "student-grade-tracker",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Animated student grade tracker with statistics, editing, search, sorting, undo, and exports.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

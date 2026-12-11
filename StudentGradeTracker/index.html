@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add, edit, analyze, and export student grades.">
+  <title>Student Grade Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to grade workspace</a>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <h1>Keep every grade in view.</h1>
+      <p>
+        Add student scores, correct entries, review average, highest, lowest,
+        median, range, and class-wide insights, then export a summary.
+      </p>
+    </div>
+    <div class="hero-illustration" aria-hidden="true">
+      <span class="grade-stroke"></span>
+      <span class="grade-stroke"></span>
+      <span class="grade-stroke"></span>
+      <span class="grade-stroke"></span>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <section class="intake" aria-labelledby="intake-title">
+      <h2 id="intake-title">Add student</h2>
+
+      <form id="student-form" class="student-form" novalidate>
+        <div class="field name-field">
+          <label for="student-name">Student name</label>
+          <input id="student-name" name="studentName" required maxlength="80" autocomplete="off">
+        </div>
+
+        <div class="field grades-field">
+          <label for="student-grades">Grades</label>
+          <input
+            id="student-grades"
+            name="studentGrades"
+            placeholder="92, 88, 95, 90"
+            aria-describedby="grades-help"
+          >
+        </div>
+
+        <p id="grades-help" class="field-help">
+          Separate scores with commas or spaces. You can add, edit, or remove grades later.
+        </p>
+
+        <button type="submit">Add student</button>
+      </form>
+
+      <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="class-pulse" aria-labelledby="pulse-title" aria-live="polite">
+      <h2 id="pulse-title">Class pulse</h2>
+
+      <div class="metrics">
+        <article class="metric metric-primary">
+          <h3>Average score</h3>
+          <p id="average-value" class="metric-value">—</p>
+        </article>
+        <article class="metric">
+          <h3>Highest score</h3>
+          <p id="highest-value" class="metric-value">—</p>
+        </article>
+        <article class="metric">
+          <h3>Lowest score</h3>
+          <p id="lowest-value" class="metric-value">—</p>
+        </article>
+      </div>
+
+      <div class="metrics metrics-secondary">
+        <article class="metric">
+          <h3>Median score</h3>
+          <p id="median-value" class="metric-value metric-value-small">—</p>
+        </article>
+        <article class="metric">
+          <h3>Score range</h3>
+          <p id="range-value" class="metric-value metric-value-small">—</p>
+        </article>
+        <article class="metric">
+          <h3>Top performer</h3>
+          <p id="top-student" class="metric-value metric-value-small metric-text">—</p>
+        </article>
+      </div>
+
+      <p id="score-count" class="score-count">No scores yet.</p>
+
+      <div class="pulse-actions" aria-label="Report actions">
+        <button id="export-csv" type="button">Export CSV</button>
+        <button id="export-json" type="button">Export backup</button>
+        <button id="print-report" type="button">Print report</button>
+        <button id="undo-button" type="button" disabled>Undo</button>
+        <button id="clear-all" type="button" class="danger" disabled>Remove all students</button>
+      </div>
+    </section>
+
+    <section class="report" aria-labelledby="report-title">
+      <div class="report-heading">
+        <h2 id="report-title">Summary report</h2>
+        <p id="visible-count" class="score-count">No students</p>
+      </div>
+
+      <div class="report-toolbar">
+        <div class="field search-field">
+          <label for="student-search">Search students</label>
+          <input id="student-search" name="studentSearch" type="search" placeholder="Search by name">
+        </div>
+
+        <div class="field sort-field">
+          <label for="student-sort">Sort students</label>
+          <select id="student-sort" name="studentSort">
+            <option value="name">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="average-desc">Highest average</option>
+            <option value="average-asc">Lowest average</option>
+            <option value="highest-desc">Highest score</option>
+            <option value="lowest-asc">Lowest score</option>
+            <option value="count-desc">Most scores</option>
+            <option value="range-desc">Largest range</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <h3>Start with a student</h3>
+        <p>Add a name and optional grades. Their score summary will appear here.</p>
+      </div>
+
+      <div id="no-results" class="empty-state" hidden>
+        <h3>No matching students</h3>
+        <p>Try a different search or clear the search box.</p>
+      </div>
+
+      <div id="student-list" class="student-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    Saved in this browser. Nothing is uploaded.
+  </footer>
+</body>
+</html>

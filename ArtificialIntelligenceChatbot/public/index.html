@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Animated rule-based NLP chatbot answering CodeAlpha frequently asked questions.">
+  <title>CodeAlpha Guide Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#chat-workspace">Skip to chat</a>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <h1>Ask your CodeAlpha guide.</h1>
+      <p>
+        A Java-powered, animated chatbot with NLP-style tokenization, keyword
+        matching, typo tolerance, synonyms, confidence scoring, and FAQ answers.
+        Rule-based responses work offline—no external AI key required.
+      </p>
+    </div>
+
+    <div class="orbit" aria-hidden="true">
+      <span class="orbit-ring orbit-ring-one"></span>
+      <span class="orbit-ring orbit-ring-two"></span>
+      <span class="orbit-core">AI</span>
+      <span class="orbit-dot orbit-dot-one"></span>
+      <span class="orbit-dot orbit-dot-two"></span>
+    </div>
+  </header>
+
+  <main id="chat-workspace">
+    <section class="chat-panel" aria-labelledby="chat-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="chat-title">Chat</h2>
+          <p id="mode-label">Rule-based NLP · FAQ matching</p>
+        </div>
+        <button id="clear-chat" type="button">Clear chat</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+        <article class="message message-bot">
+          <div class="message-avatar" aria-hidden="true">C</div>
+          <div class="message-content">
+            <p>
+              Hello. Ask me which Java task is easiest, what CodeAlpha requires,
+              how many tasks to complete, or what a particular project needs.
+            </p>
+            <small>CodeAlpha guide</small>
+          </div>
+        </article>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <label class="sr-only" for="user-input">Your message</label>
+        <input
+          id="user-input"
+          name="message"
+          type="text"
+          maxlength="4000"
+          autocomplete="off"
+          placeholder="Ask about a task, submission, certificate, or project..."
+          required
+        >
+        <button id="send-button" type="submit">Send</button>
+      </form>
+      <p id="chat-error" class="chat-error" role="alert"></p>
+    </section>
+
+    <aside class="side-panel" aria-labelledby="suggestions-title">
+      <div>
+        <h2 id="suggestions-title">Try asking</h2>
+        <div id="suggestions" class="suggestions">
+          <button type="button" data-question="What is the Student Grade Tracker task?">Student Grade Tracker</button>
+          <button type="button" data-question="What is the Hotel Reservation System task?">Hotel Reservation</button>
+          <button type="button" data-question="How many CodeAlpha tasks must I complete?">How many tasks?</button>
+          <button type="button" data-question="What are the CodeAlpha submission instructions?">Submission checklist</button>
+          <button type="button" data-question="What are the CodeAlpha internship perks?">Internship perks</button>
+          <button type="button" data-question="Which project is easiest?">Which project is easiest?</button>
+        </div>
+      </div>
+
+      <details class="faq-drawer">
+        <summary>Browse all FAQs</summary>
+        <div id="faq-list" class="faq-list"></div>
+      </details>
+
+      <section class="how-it-works" aria-labelledby="how-title">
+        <h3 id="how-title">How matching works</h3>
+        <ol>
+          <li>Normalize punctuation, spacing, contractions, and case.</li>
+          <li>Remove common stop words.</li>
+          <li>Apply synonyms and fuzzy one-edit matching.</li>
+          <li>Score FAQ keywords, question overlap, and phrase matching.</li>
+          <li>Return the best answer when confidence is sufficient.</li>
+        </ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Built with Java <code>HttpServer</code>, HTML, CSS, JavaScript, and rule-based NLP.</footer>
+</body>
+</html>

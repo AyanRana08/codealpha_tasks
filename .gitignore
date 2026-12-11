@@ -1,0 +1,40 @@
+# Build output
+build/
+target/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# Dependencies and generated assets
+node_modules/
+.playwright-mcp/
+dist/
+coverage/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets.properties
+local.properties
+
+# Runtime data
+data/reservations.csv
+data/reservations.csv.tmp
+data/*.tmp
+*.log
+*.tmp
+
+# Local editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

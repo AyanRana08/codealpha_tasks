@@ -1,0 +1,2 @@
+# Add extra FAQs here. Format: question | answer | keyword,keyword,keyword
+# Built-in FAQs are used if this file has no valid entries.

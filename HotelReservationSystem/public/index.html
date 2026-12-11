@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Animated hotel reservation system with room search, booking, cancellation, payment simulation, and booking details.">
+  <title>Hotel Reservation System</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to reservations</a>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <h1>Find a room. Keep every detail.</h1>
+      <p>
+        Search Standard, Deluxe, and Suite rooms, check real date availability,
+        book or cancel reservations, simulate payment, and review complete
+        booking details saved to a local file.
+      </p>
+    </div>
+
+    <div class="hotel-scene" aria-hidden="true">
+      <span class="moon"></span>
+      <div class="building">
+        <span class="window"></span><span class="window"></span><span class="window"></span>
+        <span class="window"></span><span class="window"></span><span class="window"></span>
+        <span class="window"></span><span class="window"></span><span class="window"></span>
+        <span class="window"></span><span class="window"></span><span class="window"></span>
+      </div>
+      <div class="entrance"></div>
+      <span class="path"></span>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <section class="search-panel" aria-labelledby="search-title">
+      <h2 id="search-title">Search available rooms</h2>
+
+      <form id="room-search-form" class="search-form">
+        <div class="field">
+          <label for="check-in">Check-in</label>
+          <input id="check-in" name="checkIn" type="date" required>
+        </div>
+        <div class="field">
+          <label for="check-out">Check-out</label>
+          <input id="check-out" name="checkOut" type="date" required>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <input id="guests" name="guests" type="number" min="1" max="6" value="1" required>
+        </div>
+        <div class="field">
+          <label for="category">Room category</label>
+          <select id="category" name="category">
+            <option value="">All categories</option>
+            <option value="Standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+          </select>
+        </div>
+        <div class="field query-field">
+          <label for="query">Room search</label>
+          <input id="query" name="query" type="search" placeholder="Room number, view, or feature">
+        </div>
+        <button type="submit">Search rooms</button>
+      </form>
+
+      <p id="search-message" class="message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="rooms-panel" aria-labelledby="rooms-title">
+      <div class="section-heading">
+        <h2 id="rooms-title">Available rooms</h2>
+        <p id="room-count" class="section-note">Choose dates to search.</p>
+      </div>
+      <div id="room-results" class="room-results"></div>
+    </section>
+
+    <section id="booking-panel" class="booking-panel" aria-labelledby="booking-title" hidden>
+      <h2 id="booking-title">Book a room</h2>
+      <p id="selected-room" class="selected-room"></p>
+
+      <form id="booking-form" class="booking-form">
+        <input id="room-id" name="roomId" type="hidden" required>
+        <div class="field">
+          <label for="guest-name">Guest name</label>
+          <input id="guest-name" name="guestName" required maxlength="100" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="160" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="booking-check-in">Check-in</label>
+          <input id="booking-check-in" name="checkIn" type="date" required>
+        </div>
+        <div class="field">
+          <label for="booking-check-out">Check-out</label>
+          <input id="booking-check-out" name="checkOut" type="date" required>
+        </div>
+        <div class="field">
+          <label for="booking-guests">Guests</label>
+          <input id="booking-guests" name="guests" type="number" min="1" required>
+        </div>
+        <div class="field">
+          <label for="payment-method">Payment simulation</label>
+          <select id="payment-method" name="paymentMethod">
+            <option value="simulated-card">Simulated card</option>
+            <option value="simulated-paypal">Simulated PayPal</option>
+            <option value="pay-at-hotel">Pay at hotel</option>
+          </select>
+        </div>
+
+        <p class="payment-note">
+          No card number, bank details, or real payment are requested. Booking
+          marks payment as simulated and stores only the selected payment method.
+        </p>
+
+        <div class="editor-actions">
+          <button type="submit">Simulate payment & book</button>
+          <button id="cancel-booking-form" type="button">Cancel</button>
+        </div>
+      </form>
+      <p id="booking-message" class="message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="reservations-panel" aria-labelledby="reservations-title">
+      <div class="section-heading">
+        <h2 id="reservations-title">Booking details</h2>
+        <p id="reservation-count" class="section-note">No reservations yet.</p>
+      </div>
+
+      <div class="reservation-toolbar">
+        <div class="field">
+          <label for="reservation-search">Search reservations</label>
+          <input id="reservation-search" type="search" placeholder="Name, room, ID, category, status">
+        </div>
+        <button id="refresh-reservations" type="button">Refresh</button>
+      </div>
+
+      <div id="reservation-list" class="reservation-list"></div>
+    </section>
+  </main>
+
+  <footer>Built with Java, HTML, CSS, JavaScript, object-oriented design, CSV persistence, and simulated payments.</footer>
+</body>
+</html>
