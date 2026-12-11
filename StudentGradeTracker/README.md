@@ -1,6 +1,6 @@
 # Student Grade Tracker
 
-A standalone **HTML / CSS / JavaScript** GUI for the CodeAlpha Student Grade Tracker task, with animated styling, deeper statistics, editing, organization, undo, and report exports.
+A standalone **HTML / CSS / JavaScript** GUI for Student Grade Tracker, with animated styling, deeper statistics, editing, organization, undo, and report exports.
 
 ## Features
 
@@ -85,7 +85,7 @@ Then open `http://localhost:8001`.
 
 ## Requirement mapping
 
-| CodeAlpha requirement | Implementation |
+| Project requirement | Implementation |
 | --- | --- |
 | Input and manage student grades | Add, edit, add, remove, and clear grades |
 | Calculate average | Per-student and class-wide average |
@@ -97,7 +97,7 @@ Then open `http://localhost:8001`.
 
 ## Project note
 
-The source PDF describes a **Java** program and accepts console or GUI interfaces. This project follows your requested **basic HTML / CSS / JavaScript** frontend instead. Add a Java CLI or backend later if CodeAlpha requires Java specifically.
+The source PDF describes a **Java** program and accepts console or GUI interfaces. This project follows your requested **basic HTML / CSS / JavaScript** frontend instead. Add a Java CLI or backend later if evaluation requires Java specifically.
 
 ## Data
 

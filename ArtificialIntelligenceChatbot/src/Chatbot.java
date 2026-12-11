@@ -64,9 +64,9 @@ public final class Chatbot {
 
     private static final List<Faq> DEFAULT_FAQS = List.of(
         new Faq(
-            "What is CodeAlpha?",
-            "CodeAlpha is a software development company. Its internship programs include real projects, mentorship, certificates, and career support.",
-            Set.of("codealpha", "company", "software", "internship")
+            "What is this chatbot?",
+            "This is a Java rule-based NLP chatbot that answers frequently asked questions and can be connected to a GUI or web interface.",
+            Set.of("chatbot", "java", "nlp", "faq", "help")
         ),
         new Faq(
             "What is the Student Grade Tracker task?",
@@ -94,18 +94,18 @@ public final class Chatbot {
             Set.of("hotel", "room", "category", "standard", "deluxe", "suite")
         ),
         new Faq(
-            "How many CodeAlpha tasks must I complete?",
+            "How many tasks must I complete?",
             "Complete any two or three of the four listed tasks. Submitting only one task is incomplete; three is a good target.",
             Set.of("how many", "minimum", "task", "complete", "certificate", "criteria")
         ),
         new Faq(
-            "What are the CodeAlpha internship perks?",
+            "What are internship perks?",
             "Perks include an internship offer letter, QR-verified completion certificate, unique ID certificate, recommendation letter based on performance, placement support, and resume-building support.",
             Set.of("perks", "offer", "letter", "certificate", "recommendation", "placement", "resume")
         ),
         new Faq(
-            "What are the CodeAlpha submission instructions?",
-            "Upload source code to GitHub in a repository named CodeAlpha_ProjectName. Share a LinkedIn video explanation with the repo link, tag @CodeAlpha, and submit through the provided form.",
+            "What are submission instructions?",
+            "Upload complete source code to GitHub, share the repository link, and submit through the provided form.",
             Set.of("submission", "submit", "github", "linkedin", "video", "repository", "form")
         ),
         new Faq(
@@ -119,8 +119,8 @@ public final class Chatbot {
             Set.of("which", "project", "easiest", "simple", "student", "chatbot", "hotel", "stock")
         ),
         new Faq(
-            "How do I contact CodeAlpha?",
-            "Check the internship instructions for the current submission form. The PDF lists services@codealpha.tech, services.codealpha@gmail.com, WhatsApp +91 9336576683, and www.codealpha.tech.",
+            "How do I contact support?",
+            "Check current instructions or contact your instructor through your internship group.",
             Set.of("contact", "email", "whatsapp", "website", "support", "help")
         )
     );
@@ -137,7 +137,7 @@ public final class Chatbot {
 
     public Result respond(String userMessage) {
         if (userMessage == null || userMessage.isBlank()) {
-            return new Result("Type a question. You can ask about the CodeAlpha tasks, submission, certificates, or any of the projects.", "", 0.0, false);
+            return new Result("Type a question. You can ask about projects, submission, certificates, or task requirements.", "", 0.0, false);
         }
 
         String normalized = normalize(userMessage);
@@ -146,7 +146,7 @@ public final class Chatbot {
         }
 
         if (matchesAny(normalized, "hello", "hi", "hey", "good morning", "good afternoon", "good evening")) {
-            return new Result("Hello. Ask me about the four Java tasks, CodeAlpha submission, certificates, or which project to choose.", "", 1.0, true);
+            return new Result("Hello. Ask me about the four Java tasks, submission, certificates, or which project to choose.", "", 1.0, true);
         }
         if (matchesAny(normalized, "thank", "thanks", "thank you")) {
             return new Result("You’re welcome. What would you like to check next?", "", 1.0, true);
@@ -335,7 +335,7 @@ public final class Chatbot {
 
     public static void main(String[] args) {
         Chatbot chatbot = load(Path.of("faq.txt"));
-        System.out.println("Rule-based CodeAlpha chatbot. Type 'quit' to exit.");
+        System.out.println("Rule-based project chatbot. Type 'quit' to exit.");
         try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
             while (true) {
                 System.out.print("You: ");

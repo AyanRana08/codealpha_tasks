@@ -58,7 +58,7 @@ Open `http://localhost:8003`.
 
 Built-in questions cover:
 
-- CodeAlpha
+- Project overview
 - Four Java tasks
 - Student Grade Tracker
 - Stock Trading Platform
@@ -95,7 +95,7 @@ Blank lines and lines beginning with `#` are ignored. If no valid extra entries 
 
 ## HTTP API
 
-- `POST /api/chat` with `{"message":"What are the CodeAlpha tasks?"}`
+- `POST /api/chat` with `{"message":"What are the project tasks?"}`
   Returns `reply`, `matchedQuestion`, `confidence`, `matched`, and `mode`.
 - `GET /api/faqs`
 - `GET /api/health`
@@ -110,7 +110,7 @@ java -cp build Chatbot
 
 Type `quit` to exit.
 
-## CodeAlpha mapping
+## Requirement mapping
 
 - **Java-based chatbot:** `src/Chatbot.java`
 - **Interactive communication:** `public/app.js`

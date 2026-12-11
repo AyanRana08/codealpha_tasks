@@ -132,7 +132,7 @@ paymentMethod=simulated-card
 - `DELETE /api/bookings?id=RES-XXXXXXXX`
 - `GET /api/health`
 
-## CodeAlpha mapping
+## Requirement mapping
 
 - **Java-based object-oriented project:** `HotelReservationSystem`, `Room`, `Reservation`, `RoomCategory`, `ReservationStatus`, `ReservationException`
 - **Search:** `searchRooms`

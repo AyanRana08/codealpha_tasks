@@ -35,7 +35,7 @@ function addMessage(content, sender = "bot", meta = "") {
   body.append(paragraph);
 
   const small = document.createElement("small");
-  small.textContent = meta || (sender === "user" ? "You" : "CodeAlpha guide");
+  small.textContent = meta || (sender === "user" ? "You" : "Project guide");
   body.append(small);
 
   article.append(body);
@@ -89,7 +89,7 @@ async function sendMessage(question) {
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
 
     removeTypingIndicator();
-    let meta = "CodeAlpha guide";
+    let meta = "Project guide";
     if (data.matchedQuestion) {
       const confidence = Number.isFinite(data.confidence) ? ` · ${Math.round(data.confidence * 100)}% match` : "";
       meta = `Matched: ${data.matchedQuestion}${confidence}`;
